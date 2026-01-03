@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error States & Edge Cases UX Project - Raj Varma</title>
+    <link rel="icon" type="image/x-icon" href="../favicon/favicon.ico">
+    <link rel="icon" type="image/png" sizes="16x16" href="../favicon/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png">
+    <link rel="manifest" href="../favicon/site.webmanifest">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Pacifico&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+img {
+    border: none;
+    outline: none;
+}
+
+/* Animation Keyframes */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes glow {
+    0%, 100% {
+        box-shadow: 0 0 5px rgba(52, 152, 219, 0.5);
+    }
+    50% {
+        box-shadow: 0 0 20px rgba(52, 152, 219, 0.8), 0 0 30px rgba(52, 152, 219, 0.6);
+    }
+}
+
+/* Animation Classes */
+.animate-hero {
+    opacity: 1;
+}
+
+.animate-section {
+    opacity: 1;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.animate-section.animate {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.animate-stagger {
+    opacity: 1;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+}
+
+.animate-stagger.animate {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f4f4f4;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Header and Navigation */
+header {
+    background-color: #fff;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #2c3e50;
+    font-family: 'Pacifico', cursive;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+}
+
+nav ul li {
+    margin-left: 2rem;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+nav ul li a:hover {
+    color: #3498db;
+}
+
+/* Hero Section */
+#hero {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 120px 0 80px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+#hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at 30% 40%, rgba(255,255,255,0.1) 0%, transparent 50%),
+                radial-gradient(circle at 70% 80%, rgba(255,255,255,0.05) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 800px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
+
+.project-icon {
+    width: 120px;
+    height: 120px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 2rem;
+    animation: float 3s ease-in-out infinite;
+    transition: transform 0.3s ease;
+}
+
+.project-icon:hover {
+    transform: scale(1.05);
+    background: rgba(255,255,255,0.3);
+}
+
+.project-icon i {
+    font-size: 3rem;
+    color: white;
+}
+
+.hero-text h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    font-weight: 700;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    animation: fadeInUp 1.2s ease-out;
+}
+
+.hero-text p {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+    opacity: 0.95;
+    animation: fadeInUp 1.4s ease-out;
+}
+
+.project-meta {
+    display: flex;
+    gap: 2rem;
+    margin: 1rem 0;
+    animation: fadeInUp 1.6s ease-out;
+}
+
+.meta-item {
+    background: rgba(255,255,255,0.1);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+}
+
+.back-btn {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    background-color: rgba(255,255,255,0.2);
+    color: white;
+    text-decoration: none;
+    border-radius: 25px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: all 0.3s;
+    margin-top: 1rem;
+    border: 1px solid rgba(255,255,255,0.3);
+}
+
+.back-btn:hover {
+    background-color: rgba(255,255,255,0.3);
+    transform: translateY(-2px);
+}
+
+/* Sections */
+section {
+    padding: 80px 0;
+}
+
+section h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 3rem;
+    color: #2c3e50;
+    font-weight: 600;
+}
+
+/* Project Overview */
+#overview {
+    background: white;
+}
+
+.overview-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.overview-text h3 {
+    color: #2c3e50;
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+}
+
+.overview-text p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+}
+
+.impact-metrics {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.metric {
+    text-align: center;
+    padding: 2rem;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-radius: 10px;
+    border-left: 4px solid #667eea;
+}
+
+.metric h4 {
+    font-size: 2.5rem;
+    color: #667eea;
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+}
+
+.metric p {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+/* Problem Statement */
+#problem {
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+}
+
+.problem-content {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.problem-content h3 {
+    color: #2c3e50;
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.problem-content p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 2rem;
+}
+
+.problem-points {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.problem-point {
+    background: white;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    border-left: 4px solid #e74c3c;
+}
+
+.problem-point h4 {
+    color: #2c3e50;
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+}
+
+.problem-point p {
+    color: #666;
+    line-height: 1.6;
+}
+
+/* Research & Analysis */
+#research {
+    background: white;
+}
+
+.research-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+}
+
+.research-text h3 {
+    color: #2c3e50;
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+}
+
+.research-text p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+}
+
+.research-findings {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+.finding {
+    background: #f8f9fa;
+    padding: 1.5rem;
+    border-radius: 8px;
+    border-left: 4px solid #3498db;
+}
+
+.finding h4 {
+    color: #2c3e50;
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+}
+
+.finding p {
+    color: #666;
+    line-height: 1.6;
+}
+
+/* Design Solutions */
+#solution {
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+}
+
+.solution-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 3rem;
+}
+
+.solution-card {
+    background: white;
+    padding: 2.5rem;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+.solution-card:hover {
+    transform: translateY(-5px);
+}
+
+.solution-card h3 {
+    color: #2c3e50;
+    margin-bottom: 1rem;
+    font-size: 1.4rem;
+}
+
+.solution-card p {
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+}
+
+.solution-features {
+    list-style: none;
+    padding: 0;
+}
+
+.solution-features li {
+    padding: 0.5rem 0;
+    padding-left: 1.5rem;
+    position: relative;
+    color: #555;
+}
+
+.solution-features li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: #4CAF50;
+    font-weight: bold;
+}
+
+/* Wireframes Section */
+#wireframes {
+    background: white;
+}
+
+.wireframes-content {
+    text-align: center;
+}
+
+.wireframe-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.wireframe-item {
+    background: #f8f9fa;
+    padding: 2rem;
+    border-radius: 10px;
+    border: 2px dashed #ddd;
+    transition: all 0.3s ease;
+}
+
+.wireframe-item:hover {
+    border-color: #667eea;
+    background: #f0f2f5;
+}
+
+.wireframe-item i {
+    font-size: 3rem;
+    color: #667eea;
+    margin-bottom: 1rem;
+}
+
+.wireframe-item h4 {
+    color: #2c3e50;
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+}
+
+.wireframe-item p {
+    color: #666;
+    line-height: 1.6;
+}
+
+/* Results Section */
+#results {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.results-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.results-text h3 {
+    color: white;
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+}
+
+.results-text p {
+    color: rgba(255,255,255,0.9);
+    line-height: 1.8;
+    margin-bottom: 2rem;
+    font-size: 1.1rem;
+}
+
+.results-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+}
+
+.stat {
+    background: rgba(255,255,255,0.1);
+    padding: 2rem;
+    border-radius: 10px;
+    text-align: center;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+.stat h4 {
+    font-size: 2.5rem;
+    color: white;
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+}
+
+.stat p {
+    color: rgba(255,255,255,0.8);
+    font-size: 0.9rem;
+}
+
+/* Technologies Section */
+#technologies {
+    background: white;
+}
+
+.tech-content {
+    text-align: center;
+}
+
+.tech-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.tech-item {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    padding: 2rem;
+    border-radius: 10px;
+    transition: transform 0.3s ease;
+}
+
+.tech-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+.tech-item i {
+    font-size: 2.5rem;
+    color: #667eea;
+    margin-bottom: 1rem;
+}
+
+.tech-item h4 {
+    color: #2c3e50;
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+}
+
+/* Footer */
+footer {
+    background-color: #2c3e50;
+    color: white;
+    text-align: center;
+    padding: 2rem 0;
+}
+
+footer p {
+    margin-bottom: 1rem;
+}
+
+footer a {
+    color: #3498db;
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .hero-text h1 {
+        font-size: 2rem;
+    }
+
+    .overview-content,
+    .research-content,
+    .results-content {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .solution-content {
+        grid-template-columns: 1fr;
+    }
+
+    .wireframe-grid,
+    .tech-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .impact-metrics,
+    .results-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .problem-points {
+        grid-template-columns: 1fr;
+    }
+
+    nav ul li {
+        margin-left: 1rem;
+    }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    .container {
+        max-width: 900px;
+    }
+}
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <header>
+        <nav>
+            <div class="logo">Raj Varma</div>
+            <ul>
+                <li><a href="../index.html">Portfolio</a></li>
+                <li><a href="#overview">Overview</a></li>
+                <li><a href="#problem">Problem</a></li>
+                <li><a href="#research">Research</a></li>
+                <li><a href="#solution">Solution</a></li>
+                <li><a href="#results">Results</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero" class="animate-hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="project-icon">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <div class="hero-text">
+                    <h1>Error States & Edge Cases UX Project</h1>
+                    <p>Redesigning error handling to improve user retention by 90%</p>
+                </div>
+                <div class="project-meta">
+                    <div class="meta-item">UX Research & Design</div>
+                    <div class="meta-item">2023</div>
+                </div>
+                <a href="../index.html" class="back-btn">
+                    <i class="fas fa-arrow-left"></i> Back to Portfolio
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Overview -->
+    <section id="overview" class="animate-section">
+        <div class="container">
+            <h2>Project Overview</h2>
+            <div class="overview-content">
+                <div class="overview-text">
+                    <h3>Transforming User Experience Through Better Error Handling</h3>
+                    <p>This comprehensive UX project focused on redesigning error states and edge cases across a major e-commerce platform. The goal was to reduce user frustration, prevent cart abandonment, and ultimately improve business metrics through thoughtful design interventions.</p>
+                    <p>The project involved extensive user research, iterative design processes, and collaboration with development teams to implement solutions that balance technical constraints with user needs.</p>
+
+                    <div class="impact-metrics">
+                        <div class="metric">
+                            <h4>90%</h4>
+                            <p>Increase in User Retention</p>
+                        </div>
+                        <div class="metric">
+                            <h4>$1.2M</h4>
+                            <p>Annual Cost Savings</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="overview-text">
+                    <h3>Key Objectives</h3>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="padding: 0.5rem 0; padding-left: 1.5rem; position: relative;">
+                            <span style="position: absolute; left: 0; color: #667eea; font-weight: bold;">•</span>
+                            Reduce user frustration during error scenarios
+                        </li>
+                        <li style="padding: 0.5rem 0; padding-left: 1.5rem; position: relative;">
+                            <span style="position: absolute; left: 0; color: #667eea; font-weight: bold;">•</span>
+                            Provide clear guidance for error recovery
+                        </li>
+                        <li style="padding: 0.5rem 0; padding-left: 1.5rem; position: relative;">
+                            <span style="position: absolute; left: 0; color: #667eea; font-weight: bold;">•</span>
+                            Minimize cart abandonment during checkout
+                        </li>
+                        <li style="padding: 0.5rem 0; padding-left: 1.5rem; position: relative;">
+                            <span style="position: absolute; left: 0; color: #667eea; font-weight: bold;">•</span>
+                            Create consistent error handling patterns
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Statement -->
+    <section id="problem" class="animate-section">
+        <div class="container">
+            <h2>Problem Statement</h2>
+            <div class="problem-content">
+                <h3>Current State Analysis</h3>
+                <p>The existing error handling system was causing significant user frustration and business losses. Users frequently encountered confusing error messages, unclear recovery paths, and inconsistent experiences across different devices and scenarios.</p>
+
+                <div class="problem-points">
+                    <div class="problem-point">
+                        <h4>Confusing Error Messages</h4>
+                        <p>Technical jargon and unclear language left users bewildered, with no clear path to resolution.</p>
+                    </div>
+                    <div class="problem-point">
+                        <h4>High Cart Abandonment</h4>
+                        <p>Payment errors and validation issues caused 35% of users to abandon their carts during checkout.</p>
+                    </div>
+                    <div class="problem-point">
+                        <h4>Inconsistent Experiences</h4>
+                        <p>Error states varied significantly across different parts of the application, creating confusion.</p>
+                    </div>
+                    <div class="problem-point">
+                        <h4>Lack of Guidance</h4>
+                        <p>Users had no clear indication of how to fix errors or prevent them in the future.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Research & Analysis -->
+    <section id="research" class="animate-section">
+        <div class="container">
+            <h2>Research & Analysis</h2>
+            <div class="research-content">
+                <div class="research-text">
+                    <h3>User Research Insights</h3>
+                    <p>Through comprehensive user research including surveys, interviews, and usability testing, we identified key pain points and behavioral patterns around error experiences.</p>
+
+                    <div class="research-findings">
+                        <div class="finding">
+                            <h4>Emotional Response to Errors</h4>
+                            <p>78% of users reported feeling frustrated or anxious when encountering errors, with many abandoning their tasks entirely.</p>
+                        </div>
+                        <div class="finding">
+                            <h4>Recovery Expectations</h4>
+                            <p>Users expected clear, actionable guidance and multiple recovery options rather than generic error messages.</p>
+                        </div>
+                        <div class="finding">
+                            <h4>Context Matters</h4>
+                            <p>Error messaging needed to be contextual, providing specific information about what went wrong and how to fix it.</p>
+                        </div>
+                        <div class="finding">
+                            <h4>Prevention Over Cure</h4>
+                            <p>Users preferred proactive prevention of errors through better form validation and input guidance.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="research-text">
+                    <h3>Analytics Data</h3>
+                    <p>Quantitative analysis revealed significant business impact from poor error handling:</p>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="padding: 0.5rem 0; padding-left: 1.5rem; position: relative;">
+                            <span style="position: absolute; left: 0; color: #e74c3c; font-weight: bold;">•</span>
+                            35% cart abandonment rate during checkout errors
+                        </li>
+                        <li style="padding: 0.5rem 0; padding-left: 1.5rem; position: relative;">
+                            <span style="position: absolute; left: 0; color: #e74c3c; font-weight: bold;">•</span>
+                            $2.3M annual revenue loss from failed transactions
+                        </li>
+                        <li style="padding: 0.5rem 0; padding-left: 1.5rem; position: relative;">
+                            <span style="position: absolute; left: 0; color: #e74c3c; font-weight: bold;">•</span>
+                            42% increase in customer support tickets
+                        </li>
+                        <li style="padding: 0.5rem 0; padding-left: 1.5rem; position: relative;">
+                            <span style="position: absolute; left: 0; color: #e74c3c; font-weight: bold;">•</span>
+                            Average 15% drop in user satisfaction scores
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Design Solutions -->
+    <section id="solution" class="animate-section">
+        <div class="container">
+            <h2>Design Solutions</h2>
+            <div class="solution-content">
+                <div class="solution-card">
+                    <h3>Contextual Error Messages</h3>
+                    <p>Replaced generic error messages with specific, actionable guidance that helps users understand and resolve issues quickly.</p>
+                    <ul class="solution-features">
+                        <li>Clear, non-technical language</li>
+                        <li>Specific error identification</li>
+                        <li>Step-by-step recovery instructions</li>
+                        <li>Visual cues and icons</li>
+                    </ul>
+                </div>
+
+                <div class="solution-card">
+                    <h3>Progressive Error Handling</h3>
+                    <p>Implemented a tiered approach to error handling that provides multiple recovery options and prevents complete task failure.</p>
+                    <ul class="solution-features">
+                        <li>Inline validation feedback</li>
+                        <li>Auto-save and recovery options</li>
+                        <li>Alternative input methods</li>
+                        <li>Graceful degradation</li>
+                    </ul>
+                </div>
+
+                <div class="solution-card">
+                    <h3>Proactive Error Prevention</h3>
+                    <p>Added intelligent form validation and input guidance to prevent errors before they occur.</p>
+                    <ul class="solution-features">
+                        <li>Real-time input validation</li>
+                        <li>Smart defaults and suggestions</li>
+                        <li>Input masking and formatting</li>
+                        <li>Progressive disclosure</li>
+                    </ul>
+                </div>
+
+                <div class="solution-card">
+                    <h3>Consistent Design System</h3>
+                    <p>Created a unified error handling design system that ensures consistent experiences across all touchpoints.</p>
+                    <ul class="solution-features">
+                        <li>Standardized error components</li>
+                        <li>Consistent visual language</li>
+                        <li>Accessible color schemes</li>
+                        <li>Mobile-responsive design</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wireframes Section -->
+    <section id="wireframes" class="animate-section">
+        <div class="container">
+            <h2>Wireframes & Prototypes</h2>
+            <div class="wireframes-content">
+                <p>The design process involved creating detailed wireframes and interactive prototypes to test and validate our error handling solutions.</p>
+
+                <div class="wireframe-grid">
+                    <div class="wireframe-item">
+                        <i class="fas fa-mobile-alt"></i>
+                        <h4>Mobile Error States</h4>
+                        <p>Responsive error handling designs optimized for mobile devices with touch-friendly interactions.</p>
+                    </div>
+                    <div class="wireframe-item">
+                        <i class="fas fa-credit-card"></i>
+                        <h4>Payment Error Flow</h4>
+                        <p>Comprehensive checkout error handling with multiple recovery options and clear guidance.</p>
+                    </div>
+                    <div class="wireframe-item">
+                        <i class="fas fa-user-check"></i>
+                        <h4>Form Validation</h4>
+                        <p>Real-time validation feedback and error prevention mechanisms for user input forms.</p>
+                    </div>
+                    <div class="wireframe-item">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <h4>System Error Pages</h4>
+                        <p>Branded error pages with helpful navigation options and clear communication.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Section -->
+    <section id="results" class="animate-section">
+        <div class="container">
+            <h2>Results & Impact</h2>
+            <div class="results-content">
+                <div class="results-text">
+                    <h3>Measurable Business Impact</h3>
+                    <p>The redesigned error handling system delivered significant improvements across all key metrics, demonstrating the value of user-centered design in error scenarios.</p>
+                    <p>The project successfully transformed user frustration into positive experiences, creating loyal customers who trust the platform even when things go wrong.</p>
+                </div>
+
+                <div class="results-stats">
+                    <div class="stat">
+                        <h4>90%</h4>
+                        <p>Increase in User Retention</p>
+                    </div>
+                    <div class="stat">
+                        <h4>$1.2M</h4>
+                        <p>Annual Revenue Saved</p>
+                    </div>
+                    <div class="stat">
+                        <h4>65%</h4>
+                        <p>Reduction in Support Tickets</p>
+                    </div>
+                    <div class="stat">
+                        <h4>4.8/5</h4>
+                        <p>User Satisfaction Score</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technologies Section -->
+    <section id="technologies" class="animate-section">
+        <div class="container">
+            <h2>Technologies & Tools</h2>
+            <div class="tech-content">
+                <p>The project utilized modern design and prototyping tools to create and validate the error handling solutions.</p>
+
+                <div class="tech-grid">
+                    <div class="tech-item">
+                        <i class="fab fa-figma"></i>
+                        <h4>Figma</h4>
+                    </div>
+                    <div class="tech-item">
+                        <i class="fas fa-palette"></i>
+                        <h4>Adobe XD</h4>
+                    </div>
+                    <div class="tech-item">
+                        <i class="fas fa-sketch"></i>
+                        <h4>Sketch</h4>
+                    </div>
+                    <div class="tech-item">
+                        <i class="fas fa-chart-line"></i>
+                        <h4>Analytics Tools</h4>
+                    </div>
+                    <div class="tech-item">
+                        <i class="fas fa-users"></i>
+                        <h4>UserTesting</h4>
+                    </div>
+                    <div class="tech-item">
+                        <i class="fas fa-mobile-alt"></i>
+                        <h4>Responsive Design</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 Raj Varma. All rights reserved.</p>
+            <p><a href="../index.html">Back to Portfolio</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // Animation on scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate');
+                    }
+                });
+            }, observerOptions);
+
+            // Observe all sections
+            document.querySelectorAll('.animate-section').forEach(section => {
+                observer.observe(section);
+            });
+
+            // Smooth scrolling for navigation
+            document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
